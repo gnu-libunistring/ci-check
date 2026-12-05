@@ -965,7 +965,7 @@ jobs:
           PATH=`cygpath -u "${VSINSTALLDIR}"'\VC\Tools\LLVM'"${llvmelementsuffix}"'\bin'`:"$PATH"
           : "Possible values are _WIN32_WINNT_WINXP, _WIN32_WINNT_VISTA, _WIN32_WINNT_WIN7"
           win32_target=_WIN32_WINNT_WINXP
-          export CPPFLAGS="-D_WIN32_WINNT=$win32_target -I/usr/local/msvcclang${{ matrix.bitness }}/include -Wall -Wno-unused-function -Wno-inconsistent-dllimport -Wno-reserved-id-macro -Wno-undef -Wno-missing-field-initializers -Wno-unused-parameter -Wno-gnu-include-next -Wno-implicit-int-conversion -Wno-sign-compare -Wno-sign-conversion -Wno-comma -Wno-unused-macros -Wno-nonportable-system-include-path -Wno-format-nonliteral -Wno-deprecated-declarations -Wno-tautological-unsigned-zero-compare -Wno-used-but-marked-unused -Wno-parentheses-equality"
+          export CPPFLAGS="-D_WIN32_WINNT=$win32_target -I/usr/local/msvcclang${{ matrix.bitness }}/include -Wall -Wno-unused-function -Wno-inconsistent-dllimport -Wno-reserved-id-macro -Wno-undef -Wno-missing-field-initializers -Wno-unused-parameter -Wno-gnu-include-next -Wno-implicit-int-conversion -Wno-sign-compare -Wno-sign-conversion -Wno-comma -Wno-unused-macros -Wno-nonportable-system-include-path -Wno-format-nonliteral -Wno-deprecated-declarations -Wno-tautological-unsigned-zero-compare -Wno-used-but-marked-unused -Wno-parentheses-equality -Wno-unsafe-buffer-usage"
           export LDFLAGS="-L/usr/local/msvcclang${{ matrix.bitness }}/lib"
           export CC="`pwd`/compile clang-cl ${{ matrix.bitness == 32 && '-m32' || '' }} -ferror-limit=0"; export CFLAGS="-MD -O2"
           export LD="link"
@@ -976,6 +976,8 @@ jobs:
           wget -O libiconv-1.19.1.tar.gz https://${{ env.ftp_gnu_org }}/gnu/libiconv/libiconv-1.19.1.tar.gz
           : "Make sure iconv-2.dll gets found after libiconv has been built and installed."
           export PATH=/usr/local/msvcclang${{ matrix.bitness }}/bin:"$PATH"
+          which -a rc.exe || :
+          which -a cvtres.exe || :
           ./build-on.sh '${{ env.package }}' '--host=${{ matrix.bitness == 32 && 'i686' || 'x86_64' }}-w64-mingw32' 'make' '/usr/local/msvcclang${{ matrix.bitness }}' 'libiconv-1.19.1' ''
       # Doc: https://docs.github.com/en/actions/using-workflows/storing-workflow-data-as-artifacts
       #      https://github.com/actions/upload-artifact?tab=readme-ov-file#usage
